@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif;
+  --color-primary: #0071e3;
+  --color-primary-dark: #0077ED;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  background-color: #f5f5f7;
+  color: #1d1d1f;
+}
+
+/* RTL support for Arabic */
+[dir="rtl"] {
+  font-family: 'SF Pro AR', 'SF Arabic', -apple-system, 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+}
+
+[dir="rtl"] input,
+[dir="rtl"] textarea,
+[dir="rtl"] select {
+  text-align: right;
+}
+
+[dir="rtl"] .ltr-only {
+  direction: ltr;
+  text-align: left;
+}
+
+.dark body,
+body:where(.dark *) {
+  background-color: #000000;
+  color: #f5f5f7;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c7c7cc; border-radius: 3px; }
+.dark ::-webkit-scrollbar-thumb { background: #38383a; }
+
+/* Selection */
+::selection { background: rgba(0, 113, 227, 0.2); }
+.dark ::selection { background: rgba(10, 132, 255, 0.3); }
+
+/* Print */
+@media print {
+  .no-print { display: none !important; }
+}
+
+/* Smooth transitions for theme */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease !important;
+}
